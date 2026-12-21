@@ -1,0 +1,6 @@
+{
+  "name": "Medique",
+  "description": "Single-page website and interactive simulation of Medique, a smart medicine reminder device prototype.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

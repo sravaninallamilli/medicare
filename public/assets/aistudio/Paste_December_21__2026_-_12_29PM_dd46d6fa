@@ -1,0 +1,513 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Medique</title>
+<meta name="claude:search" content="Single-page website and interactive simulation of Medique, a smart medicine reminder device prototype. Shows a touchscreen home screen with live clock, upcoming alarms, medicine list, alarm stop button, profile, settings and medicine upload. Also called pill reminder, medication alarm, healthcare hardware prototype demo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky nav, hero with CTA, centered device simulator, then feature/how-it-works/hardware bands. */
+:root{
+  --bg:#F5F8F7; --surface:#FFFFFF; --ink:#0F2428; --muted:#566D72; --line:#D9E4E2;
+  --brand:#0B7A70; --brand-ink:#FFFFFF; --brand-soft:#DDF3EF; --alert:#D93A3F; --alert-soft:#FDE6E6;
+  --warn:#B7791F; --ok:#1E8E4E;
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif; --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow:0 18px 50px -20px rgba(15,36,40,.35);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1719; --surface:#112326; --ink:#E7F1EF; --muted:#93AAAE; --line:#23393D;
+  --brand:#2CC4B3; --brand-ink:#04201D; --brand-soft:#123A38; --alert:#FF6B70; --alert-soft:#3A1A1C;
+  --warn:#E5B04F; --ok:#4CC27E; --shadow:0 18px 50px -20px rgba(0,0,0,.7); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0A1719; --surface:#112326; --ink:#E7F1EF; --muted:#93AAAE; --line:#23393D;
+  --brand:#2CC4B3; --brand-ink:#04201D; --brand-soft:#123A38; --alert:#FF6B70; --alert-soft:#3A1A1C;
+  --warn:#E5B04F; --ok:#4CC27E; --shadow:0 18px 50px -20px rgba(0,0,0,.7); color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--font-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.2rem;text-decoration:none}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+.nav-links{display:flex;gap:22px;font-size:.92rem;color:var(--muted)}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:11px 18px;font-weight:600;text-decoration:none;font-size:.95rem}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* hero */
+.hero{padding-block:72px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.9rem);margin:14px 0 18px}
+.hero h1 span{color:var(--brand)}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;color:var(--muted);font-size:.9rem}
+.hero-meta b{display:block;color:var(--ink);font-family:var(--font-display);font-size:1.5rem}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.hero-card h3{font-size:1.05rem;margin-bottom:16px}
+.dose{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.dose:first-of-type{border-top:0}
+.dose .t{font-family:var(--font-display);font-weight:600;font-variant-numeric:tabular-nums;width:74px}
+.dose .n{flex:1;min-width:0}.dose .n small{display:block;color:var(--muted)}
+.pill{font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+.pill.alert{background:var(--alert-soft);color:var(--alert)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-block:48px 24px}}
+
+/* sections */
+section{padding-block:64px}
+.sec-head{max-width:640px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:10px 0 12px}
+.sec-head p{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.card .ic{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.step{padding:26px;border-left:1px solid var(--line);min-width:0}
+.step:first-child{border-left:0}
+.step .k{font-family:var(--font-display);font-weight:700;color:var(--brand);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.step h3{font-size:1.08rem;margin:8px 0}
+.step p{color:var(--muted);font-size:.93rem}
+@media(max-width:700px){.step{border-left:0;border-top:1px solid var(--line)}.step:first-child{border-top:0}}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:34px;color:var(--muted);font-size:.9rem;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.foot-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+</style>
+<style>
+/* simulator */
+.sim-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media(max-width:1000px){.sim-grid{grid-template-columns:1fr}}
+.device{background:#16262A;border-radius:26px;padding:16px 16px 12px;box-shadow:var(--shadow);border:1px solid #2A4146;min-width:0}
+:root[data-theme="light"] .device,:root .device{color:#fff}
+.dev-top{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px;font-size:.72rem;color:#8EA7AB;letter-spacing:.1em;text-transform:uppercase}
+.led{width:9px;height:9px;border-radius:50%;background:#3b5256;display:inline-block;margin-right:8px;vertical-align:middle}
+.led.on{background:#3DDC84;box-shadow:0 0 10px #3DDC84}
+.led.ring{background:#FF5359;box-shadow:0 0 14px #FF5359;animation:blink .5s infinite}
+@keyframes blink{50%{opacity:.25}}
+.screen{--s-bg:#EAF4F2;--s-bar:#0B7A70;--s-bar-ink:#fff;--s-card:#fff;--s-ink:#10292C;--s-mut:#5A7276;--s-line:#CFE0DD;--s-acc:#0B7A70;--s-danger:#D93A3F;--s-soft:#D6EEEA;
+  position:relative;background:var(--s-bg);color:var(--s-ink);border-radius:14px;overflow:hidden;min-height:540px;display:flex;flex-direction:column;font-size:14px}
+.screen[data-theme="night"]{--s-bg:#0E1B1E;--s-bar:#15292D;--s-bar-ink:#E7F1EF;--s-card:#162A2E;--s-ink:#E7F1EF;--s-mut:#8FA8AC;--s-line:#25414610;--s-line:#27434A;--s-acc:#2CC4B3;--s-soft:#143A38}
+.screen[data-theme="coral"]{--s-bg:#FBA3DF;--s-bar:#F7A18E;--s-bar-ink:#3A1420;--s-card:#F5767F;--s-ink:#2A1018;--s-mut:#5B2A36;--s-line:#E9606B;--s-acc:#2E9BFF;--s-soft:#FBB394}
+.bar{background:var(--s-bar);color:var(--s-bar-ink);padding:8px 16px;display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 6px}
+.titlebar h3{font-size:1.5rem;color:var(--s-ink);display:flex;align-items:center;gap:10px}
+.titlebar h3 small{font-family:var(--font-body);font-weight:500;font-size:.72rem;color:var(--s-mut);letter-spacing:.1em;text-transform:uppercase}
+.icons{display:flex;gap:10px}
+.ibtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--s-line);background:var(--s-card);display:grid;place-items:center;color:var(--s-ink);position:relative}
+.ibtn:hover{border-color:var(--s-acc)}
+.ibtn svg{width:22px;height:22px}
+.ibtn[data-k="upload"]{color:#8B5CF6}.ibtn[data-k="settings"]{color:#E5484D}.ibtn[data-k="profile"]{color:#3B82F6}
+.ibtn .tip{position:absolute;top:100%;right:0;margin-top:6px;background:#10292C;color:#fff;font-size:.7rem;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;z-index:4}
+.ibtn:hover .tip,.ibtn:focus-visible .tip{opacity:1}
+.home{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.15fr);gap:14px;padding:10px 18px 18px}
+@media(max-width:820px){.home{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:var(--s-card);border:1px solid var(--s-line);border-radius:14px;padding:14px;min-width:0}
+.panel h4{margin:0 0 10px;font-family:var(--font-body);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--s-mut);font-weight:600;display:flex;justify-content:space-between}
+.clock{font-family:var(--font-display);font-weight:700;font-size:2.5rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock small{font-size:1rem;font-weight:600;margin-left:6px;color:var(--s-mut)}
+.date{color:var(--s-mut);margin-top:6px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;background:var(--s-soft);min-width:0}
+.item .tm{font-family:var(--font-display);font-weight:600;font-variant-numeric:tabular-nums;min-width:64px;font-size:.92rem}
+.item .nm{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}.item .nm small{display:block;color:var(--s-mut);font-size:.74rem}
+.tag{font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.tag.next{background:var(--s-acc);color:#fff}.tag.done{background:transparent;border:1px solid var(--s-line);color:var(--s-mut)}.tag.missed{background:var(--s-danger);color:#fff}
+.item.done .nm,.item.done .tm{opacity:.55;text-decoration:line-through}
+.empty{color:var(--s-mut);font-size:.85rem;padding:8px 2px}
+.center{align-items:stretch;justify-content:space-between}
+.homelabel{text-align:center;font-family:var(--font-display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--s-mut)}
+.nextbox{text-align:center;padding:18px 12px}
+.nextbox .big{font-family:var(--font-display);font-weight:700;font-size:1.6rem;line-height:1.15;overflow-wrap:anywhere}
+.nextbox .cd{color:var(--s-mut);margin-top:6px;font-variant-numeric:tabular-nums}
+.stop{border:0;border-radius:14px;padding:18px;font-weight:700;font-size:1.05rem;letter-spacing:.03em;background:var(--s-line);color:var(--s-mut);cursor:not-allowed;display:flex;align-items:center;justify-content:center;gap:10px}
+.stop.live{background:var(--s-danger);color:#fff;cursor:pointer;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,58,63,.55)}50%{box-shadow:0 0 0 12px rgba(217,58,63,0)}}
+.ring{position:absolute;inset:0;background:rgba(150,20,28,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;z-index:6}
+.ring[hidden]{display:none!important}
+.ring .bell{font-size:0}.ring .bell svg{width:64px;height:64px;animation:shake .5s infinite}
+@keyframes shake{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+.ring h3{font-size:1.9rem}.ring p{opacity:.9}
+.ring .stop.live{background:#fff;color:#8b1118;margin-top:8px;padding:16px 40px}
+.sheet{position:absolute;inset:0;background:var(--s-bg);z-index:5;display:flex;flex-direction:column}
+.sheet[hidden]{display:none!important}
+.sheet-head{background:var(--s-bar);color:var(--s-bar-ink);display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.sheet-head h3{font-size:1.05rem}
+.xbtn{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:6px 12px;font-size:.82rem}
+.sheet-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--s-mut);font-weight:600}
+.field input,.field select{background:var(--s-card);color:var(--s-ink);border:1px solid var(--s-line);border-radius:10px;padding:10px 12px;font:inherit;min-width:0;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbtn{border:0;border-radius:10px;padding:11px 16px;font-weight:600;background:var(--s-acc);color:#fff}
+.sbtn.ghost{background:transparent;border:1px solid var(--s-line);color:var(--s-ink)}
+.sbtn.danger{background:var(--s-danger)}
+.sbtn.sm{padding:6px 10px;font-size:.78rem}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:80px;border:1px solid var(--s-line);background:var(--s-card);color:var(--s-ink);border-radius:10px;padding:9px}
+.seg button[aria-pressed="true"]{border-color:var(--s-acc);background:var(--s-soft);font-weight:700}
+.msg{font-size:.82rem;color:var(--s-acc);min-height:1.2em}
+.acct{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--s-line);border-radius:12px;background:var(--s-card)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--s-acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.acct .who{flex:1;min-width:0}.acct .who small{display:block;color:var(--s-mut)}
+.dev-foot{display:flex;justify-content:center;gap:5px;padding-top:12px}
+.dev-foot i{width:34px;height:3px;border-radius:2px;background:#2E474C}
+
+/* side controls */
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.side .card{padding:20px}
+.side h3{font-size:1rem;margin-bottom:6px}
+.side p{font-size:.88rem}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px;font-size:.88rem}
+.legend li{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}
+.dot{width:12px;height:12px;border-radius:3px;margin-top:5px;flex:none}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.stack .btn{justify-content:center;width:100%}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.88rem;z-index:50;max-width:90vw}
+.toast[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<div class="nav"><div class="nav-in">
+  <a class="brand" href="#top"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Medique</a>
+  <nav class="nav-links" aria-label="Sections"><a href="#simulator">Simulation</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#hardware">Hardware</a></nav>
+  <a class="btn btn-primary" href="#simulator">Try the device</a>
+</div></div>
+
+<main class="wrap" id="top">
+<header class="hero">
+  <div>
+    <span class="eyebrow">Smart medicine reminder</span>
+    <h1>Never miss a dose. <span>Every medicine, on time.</span></h1>
+    <p class="lead">Medique is a tabletop reminder that keeps a patient's medicine schedule, sounds an alarm at the exact time, and stays on until the dose is acknowledged. This page simulates the device so you can use it the way a patient would.</p>
+    <div class="hero-cta"><a class="btn btn-primary" href="#simulator">Open the simulation</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+    <div class="hero-meta"><div><b>3 taps</b>to add a medicine</div><div><b>1 button</b>to stop an alarm</div><div><b>24 h</b>schedule at a glance</div></div>
+  </div>
+  <aside class="hero-card" aria-label="Sample schedule">
+    <h3>Sample daily schedule</h3>
+    <div class="dose"><span class="t">08:00</span><span class="n">Metformin<small>500 mg, after breakfast</small></span><span class="pill">Taken</span></div>
+    <div class="dose"><span class="t">14:00</span><span class="n">Amlodipine<small>5 mg, with water</small></span><span class="pill alert">Due next</span></div>
+    <div class="dose"><span class="t">21:00</span><span class="n">Atorvastatin<small>10 mg, after dinner</small></span><span class="pill">Upcoming</span></div>
+  </aside>
+</header>
+
+<section id="simulator">
+  <div class="sec-head"><span class="eyebrow">Live simulation</span><h2>The Medique home screen, working</h2><p>The clock is your real time. Doses ring when their time arrives. Use the controls beside the device to trigger an alarm without waiting.</p></div>
+  <div class="sim-grid">
+    <div class="device" id="device">
+      <div class="dev-top"><span><i class="led on" id="led"></i>Medique M1</span><span id="status">Ready</span></div>
+      <div class="screen" id="screen" data-theme="clinical">
+        <div class="bar"><span>Medicine reminder</span><span id="barUser">Guest</span></div>
+        <div class="titlebar">
+          <h3>Medique <small>Home screen</small></h3>
+          <div class="icons">
+            <button class="ibtn" data-k="upload" aria-label="Upload medicine list"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18L12 20z"/></svg><span class="tip">Upload list</span></button>
+            <button class="ibtn" data-k="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="20" height="10" rx="5"/></svg><span class="tip">Settings</span></button>
+            <button class="ibtn" data-k="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg><span class="tip">Profile</span></button>
+          </div>
+        </div>
+        <div class="home">
+          <div class="col">
+            <div class="panel"><h4>Exact time and date</h4><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div></div>
+            <div class="panel" style="flex:1"><h4>Upcoming alarms</h4><ul class="list" id="upcoming"></ul></div>
+          </div>
+          <div class="col center">
+            <div class="panel nextbox"><div class="homelabel">Next dose</div><div class="big" id="nextName">None</div><div class="cd" id="nextCd"></div></div>
+            <button class="stop" id="stopBtn" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Alarm stop</button>
+          </div>
+          <div class="col"><div class="panel" style="flex:1"><h4>Medicines list with time <span id="count"></span></h4><ul class="list" id="meds"></ul></div></div>
+        </div>
+
+        <div class="ring" id="ring" hidden>
+          <div class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></div>
+          <h3 id="ringName">Time for your medicine</h3><p id="ringInfo"></p>
+          <button class="stop live" id="ringStop">Stop alarm</button>
+        </div>
+
+        <div class="sheet" id="sheet" hidden>
+          <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="xbtn" id="sheetClose">Close</button></div>
+          <div class="sheet-body" id="sheetBody"></div>
+        </div>
+      </div>
+      <div class="dev-foot"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <aside class="side">
+      <div class="card"><h3>Demo controls</h3><p>Skip the wait while presenting.</p>
+        <div class="stack">
+          <button class="btn btn-primary" id="demoRing">Ring the next dose now</button>
+          <button class="btn btn-ghost" id="demoSoon">Add a dose due in 1 minute</button>
+          <button class="btn btn-ghost" id="demoReset">Reset sample data</button>
+        </div>
+      </div>
+      <div class="card"><h3>Screen guide</h3>
+        <ul class="legend">
+          <li><span class="dot" style="background:#3B82F6"></span><span><b>Blue</b> opens the profile: add account, delete account, log out.</span></li>
+          <li><span class="dot" style="background:#E5484D"></span><span><b>Red</b> opens settings: theme, alarm sound, volume, and removing medicines.</span></li>
+          <li><span class="dot" style="background:#8B5CF6"></span><span><b>Violet</b> uploads the medicine list, by form or CSV file.</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="features">
+  <div class="sec-head"><span class="eyebrow">Features</span><h2>Built around one job: the right dose at the right time</h2></div>
+  <div class="grid3">
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Exact-time alarms</h3><p>The device checks the clock every second and rings the moment a scheduled time arrives.</p></article>
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Clear medicine list</h3><p>Every medicine with its time, dose and status, so a caregiver can check the day in seconds.</p></article>
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div><h3>Stop button</h3><p>The alarm keeps sounding until the patient presses stop, which marks the dose as taken.</p></article>
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></div><h3>Upload a list</h3><p>Load a whole prescription at once from a CSV file, or add medicines one by one.</p></article>
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Accounts</h3><p>Separate profiles for each person using the device, with add, delete and log out.</p></article>
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 010 6"/></svg></div><h3>Comfort settings</h3><p>Pick a screen theme, choose an alarm sound and set the volume that suits the user.</p></article>
+  </div>
+</section>
+
+<section id="how">
+  <div class="sec-head"><span class="eyebrow">How it works</span><h2>From prescription to reminder in four steps</h2></div>
+  <div class="steps">
+    <div class="step"><span class="k">Step 1</span><h3>Load the list</h3><p>Upload the medicines with name, dose and time using the violet button.</p></div>
+    <div class="step"><span class="k">Step 2</span><h3>Check the schedule</h3><p>The home screen shows the time, upcoming alarms and the full medicine list.</p></div>
+    <div class="step"><span class="k">Step 3</span><h3>Alarm rings</h3><p>At the scheduled time the screen flashes, the LED blinks and the buzzer sounds.</p></div>
+    <div class="step"><span class="k">Step 4</span><h3>Confirm the dose</h3><p>Pressing stop silences the alarm and records the dose as taken.</p></div>
+  </div>
+</section>
+
+<section id="hardware">
+  <div class="sec-head"><span class="eyebrow">Prototype mapping</span><h2>What each part of the simulation stands for on the device</h2><p>The web simulation mirrors the hardware design so judges can see the full behavior without the physical build.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Simulation element</th><th>Hardware part</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>Exact time and date</td><td>Real-time clock module</td><td>Keeps accurate time even when power is lost</td></tr>
+      <tr><td>Home screen and lists</td><td>Touch display</td><td>Shows the schedule and takes input</td></tr>
+      <tr><td>Alarm sound</td><td>Buzzer</td><td>Audible alert at the dose time</td></tr>
+      <tr><td>Blinking light</td><td>Status LED</td><td>Visual alert for users with hearing loss</td></tr>
+      <tr><td>Alarm stop button</td><td>Push button</td><td>Acknowledges the dose</td></tr>
+      <tr><td>Upload medicine list</td><td>Microcontroller with storage</td><td>Receives and stores the medicine schedule</td></tr>
+    </tbody></table></div>
+</section>
+</main>
+
+<footer><div class="foot-in"><span>Medique, smart medicine reminder. Web simulation of the hardware prototype.</span><span>Demo data only. Not medical advice.</span></div></footer>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var KEY='medique-sim-v1';
+var uid=function(){return Math.random().toString(36).slice(2,9)};
+var pad=function(n){return String(n).padStart(2,'0')};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var todayStr=function(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var toMin=function(t){var p=t.split(':');return +p[0]*60+ +p[1]};
+var fmt12=function(t){var p=t.split(':'),h=+p[0],ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+p[1]+' '+ap};
+var nowMin=function(){var d=new Date();return d.getHours()*60+d.getMinutes()};
+
+var state=null,ringing=null,rungKeys={};
+function seed(){
+  var n=new Date(),soon=new Date(n.getTime()+2*60000);
+  var meds=[
+    {id:uid(),name:'Metformin',dose:'500 mg, after breakfast',time:'08:00'},
+    {id:uid(),name:'Amlodipine',dose:'5 mg, with water',time:'13:00'},
+    {id:uid(),name:'Vitamin D3',dose:'1000 IU, with food',time:pad(soon.getHours())+':'+pad(soon.getMinutes())},
+    {id:uid(),name:'Atorvastatin',dose:'10 mg, after dinner',time:'21:00'}
+  ];
+  var cur=nowMin();
+  meds.forEach(function(m){if(toMin(m.time)<cur-1)m.takenDate=todayStr()});
+  return meds;
+}
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.accounts)return s}catch(e){}
+  var id=uid();
+  return {accounts:[{id:id,name:'Demo patient',meds:seed()}],current:id,theme:'clinical',sound:'chime',volume:0.6};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function acct(){return state.accounts.filter(function(a){return a.id===state.current})[0]||null}
+function meds(){var a=acct();return a?a.meds.slice().sort(function(x,y){return toMin(x.time)-toMin(y.time)}):[]}
+function isTaken(m){return m.takenDate===todayStr()}
+
+/* toast */
+var tt;function toast(t){var el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(function(){el.hidden=true},2400)}
+
+/* audio */
+var ctx=null,beepTimer=null,beepStep=0;
+function ensureCtx(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ctx&&ctx.state==='suspended')ctx.resume()}
+document.addEventListener('pointerdown',ensureCtx,{once:true});
+var SOUNDS={chime:{type:'sine',notes:[880,660]},beep:{type:'square',notes:[1000,0]},melody:{type:'triangle',notes:[523,659,784,659]}};
+function tone(freq,dur){
+  if(!ctx||!freq)return;var o=ctx.createOscillator(),g=ctx.createGain(),s=SOUNDS[state.sound]||SOUNDS.chime;
+  o.type=s.type;o.frequency.value=freq;var v=Math.max(0.001,state.volume*(s.type==='square'?0.18:0.4));
+  g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.0008,ctx.currentTime+dur);
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur);
+}
+function startSound(){stopSound();ensureCtx();beepStep=0;var s=SOUNDS[state.sound]||SOUNDS.chime;
+  var go=function(){tone(s.notes[beepStep%s.notes.length],0.35);beepStep++};go();beepTimer=setInterval(go,420)}
+function stopSound(){if(beepTimer){clearInterval(beepTimer);beepTimer=null}}
+
+/* alarm */
+function startRing(m){
+  ringing=m.id;$('ring').hidden=false;
+  $('ringName').textContent=m.name;$('ringInfo').textContent=m.dose+' · '+fmt12(m.time);
+  $('led').className='led ring';$('status').textContent='Alarm ringing';
+  startSound();render();$('ringStop').focus({preventScroll:true});
+}
+function stopRing(){
+  if(!ringing)return;var a=acct(),m=a&&a.meds.filter(function(x){return x.id===ringing})[0];
+  if(m){m.takenDate=todayStr();toast(m.name+' marked as taken')}
+  ringing=null;stopSound();$('ring').hidden=true;$('led').className='led on';$('status').textContent='Ready';save();render();
+}
+function checkAlarms(){
+  if(ringing||!acct())return;var d=new Date(),cur=d.getHours()*60+d.getMinutes(),day=todayStr();
+  meds().forEach(function(m){
+    if(ringing||isTaken(m))return;var k=m.id+day+m.time;
+    if(toMin(m.time)===cur&&!rungKeys[k]){rungKeys[k]=1;startRing(m)}
+  });
+}
+
+/* render */
+function tagFor(m,nextId){
+  if(isTaken(m))return '<span class="tag done">Taken</span>';
+  if(m.id===ringing)return '<span class="tag missed">Ringing</span>';
+  if(toMin(m.time)<nowMin())return '<span class="tag missed">Missed</span>';
+  if(m.id===nextId)return '<span class="tag next">Next</span>';
+  return '';
+}
+function upcomingList(){var cur=nowMin();return meds().filter(function(m){return !isTaken(m)&&toMin(m.time)>=cur})}
+function render(){
+  var d=new Date(),h=d.getHours(),ap=h>=12?'PM':'AM';
+  $('clock').innerHTML=pad(h%12||12)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+'<small>'+ap+'</small>';
+  $('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var a=acct();$('barUser').textContent=a?a.name:'Logged out';
+  $('screen').setAttribute('data-theme',state.theme==='clinical'?'clinical':state.theme);
+  var all=meds(),up=upcomingList(),next=up[0];
+  if(!a){
+    $('meds').innerHTML='<li class="empty">Log in from the profile button to see your medicines.</li>';
+    $('upcoming').innerHTML='<li class="empty">No account selected.</li>';
+    $('nextName').textContent='Logged out';$('nextCd').textContent='';$('count').textContent='';
+  }else{
+    $('count').textContent=all.length+' total';
+    $('meds').innerHTML=all.length?all.map(function(m){
+      return '<li class="item'+(isTaken(m)?' done':'')+'"><span class="tm">'+fmt12(m.time)+'</span><span class="nm">'+esc(m.name)+'<small>'+esc(m.dose)+'</small></span>'+tagFor(m,next&&next.id)+'</li>'}).join(''):'<li class="empty">No medicines yet. Use the violet button to upload a list.</li>';
+    $('upcoming').innerHTML=up.length?up.slice(0,4).map(function(m){
+      return '<li class="item"><span class="tm">'+fmt12(m.time)+'</span><span class="nm">'+esc(m.name)+'</span></li>'}).join(''):'<li class="empty">No more alarms today.</li>';
+    if(ringing){var rm=all.filter(function(x){return x.id===ringing})[0];$('nextName').textContent=rm?rm.name:'Alarm';$('nextCd').textContent='Ringing now'}
+    else if(next){var secs=toMin(next.time)*60-(h*3600+d.getMinutes()*60+d.getSeconds());
+      var hh=Math.floor(secs/3600),mm=Math.floor(secs%3600/60),ss=secs%60;
+      $('nextName').textContent=next.name;$('nextCd').textContent='in '+(hh?hh+'h ':'')+pad(mm)+'m '+pad(ss)+'s · '+fmt12(next.time)}
+    else if(all.length){$('nextName').textContent='All done for today';$('nextCd').textContent='Tomorrow: '+fmt12(all[0].time)+' '+all[0].name}
+    else{$('nextName').textContent='No medicines';$('nextCd').textContent='Add one to begin'}
+  }
+  var sb=$('stopBtn');sb.disabled=!ringing;sb.className='stop'+(ringing?' live':'');
+}
+
+/* sheets */
+var sheetKind=null;
+function openSheet(k){sheetKind=k;$('sheet').hidden=false;drawSheet()}
+function closeSheet(){sheetKind=null;$('sheet').hidden=true}
+function drawSheet(){
+  var b=$('sheetBody'),t=$('sheetTitle'),a=acct();
+  if(sheetKind==='profile'){
+    t.textContent='Profile';
+    b.innerHTML=state.accounts.map(function(x){
+      var on=x.id===state.current;
+      return '<div class="acct"><span class="avatar">'+esc(x.name.charAt(0).toUpperCase())+'</span><span class="who"><b>'+esc(x.name)+'</b><small>'+x.meds.length+' medicines'+(on?' · signed in':'')+'</small></span>'+
+      (on?'<button class="sbtn ghost sm" data-act="logout">Log out</button>':'<button class="sbtn sm" data-act="login" data-id="'+x.id+'">Log in</button>')+
+      '<button class="sbtn danger sm" data-act="delacct" data-id="'+x.id+'">'+(confirmDel===x.id?'Confirm delete':'Delete')+'</button></div>'}).join('')+
+      '<div class="field"><label for="newAcct">Add account</label><input id="newAcct" placeholder="Name, for example Grandma" maxlength="24"></div><button class="sbtn" data-act="addacct">Add account</button><div class="msg" id="msg"></div>';
+  }else if(sheetKind==='settings'){
+    t.textContent='Settings';
+    var th=[['clinical','Clinical'],['night','Night'],['coral','Coral']],so=[['chime','Chime'],['beep','Beep'],['melody','Melody']];
+    b.innerHTML='<div class="field"><label>Screen theme</label><div class="seg">'+th.map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(state.theme===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'+
+    '<div class="field"><label>Alarm sound</label><div class="seg">'+so.map(function(x){return '<button data-act="sound" data-v="'+x[0]+'" aria-pressed="'+(state.sound===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'+
+    '<div class="field"><label for="vol">Volume</label><input id="vol" type="range" min="0.1" max="1" step="0.05" value="'+state.volume+'"></div>'+
+    '<button class="sbtn ghost" data-act="test">Play test sound</button>'+
+    '<div class="field"><label>Medicine list</label></div>'+
+    (a&&a.meds.length?'<ul class="list">'+meds().map(function(m){return '<li class="item"><span class="tm">'+fmt12(m.time)+'</span><span class="nm">'+esc(m.name)+'<small>'+esc(m.dose)+'</small></span><button class="sbtn danger sm" data-act="rmmed" data-id="'+m.id+'">Remove</button></li>'}).join('')+'</ul>':'<div class="empty">No medicines to manage.</div>');
+  }else if(sheetKind==='upload'){
+    t.textContent='Upload medicine list';
+    if(!a){b.innerHTML='<div class="empty">Log in from the profile button before adding medicines.</div>';return}
+    b.innerHTML='<div class="field"><label for="mName">Medicine name</label><input id="mName" placeholder="For example Paracetamol" maxlength="40"></div>'+
+    '<div class="row2"><div class="field"><label for="mDose">Dose and note</label><input id="mDose" placeholder="500 mg, after food" maxlength="50"></div><div class="field"><label for="mTime">Time</label><input id="mTime" type="time" value="09:00"></div></div>'+
+    '<button class="sbtn" data-act="addmed">Add to list</button>'+
+    '<div class="field"><label for="mFile">Or upload a CSV file</label><input id="mFile" type="file" accept=".csv,.txt"></div>'+
+    '<div class="empty">One medicine per line: name, dose, time (for example Aspirin, 75 mg, 08:30).</div><div class="msg" id="msg"></div>';
+  }
+}
+var confirmDel=null;
+function msg(t){var m=$('msg');if(m)m.textContent=t}
+function normTime(s){
+  var m=String(s).trim().match(/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i);if(!m)return null;
+  var h=+m[1],mi=+m[2];if(m[3]){var p=m[3].toLowerCase();if(p==='pm'&&h<12)h+=12;if(p==='am'&&h===12)h=0}
+  if(h>23||mi>59)return null;return pad(h)+':'+pad(mi);
+}
+function addMed(name,dose,time){var a=acct();if(!a)return false;a.meds.push({id:uid(),name:name,dose:dose||'',time:time});save();return true}
+
+$('sheetBody').addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;var act=el.getAttribute('data-act'),id=el.getAttribute('data-id'),v=el.getAttribute('data-v');
+  if(act==='logout'){state.current=null;save();drawSheet();render()}
+  else if(act==='login'){state.current=id;save();drawSheet();render();toast('Signed in')}
+  else if(act==='delacct'){
+    if(confirmDel!==id){confirmDel=id;drawSheet();return}
+    state.accounts=state.accounts.filter(function(x){return x.id!==id});if(state.current===id)state.current=null;confirmDel=null;save();drawSheet();render();toast('Account deleted')}
+  else if(act==='addacct'){var n=$('newAcct').value.trim();if(!n){msg('Enter a name first.');return}
+    var na={id:uid(),name:n,meds:[]};state.accounts.push(na);state.current=na.id;save();drawSheet();render();toast('Account added and signed in')}
+  else if(act==='theme'){state.theme=v;save();drawSheet();render()}
+  else if(act==='sound'){state.sound=v;save();drawSheet();ensureCtx();stopSound();tone((SOUNDS[v].notes[0]),0.4)}
+  else if(act==='test'){ensureCtx();var s=SOUNDS[state.sound];s.notes.forEach(function(n,i){setTimeout(function(){tone(n,0.35)},i*300)})}
+  else if(act==='rmmed'){var a=acct();a.meds=a.meds.filter(function(x){return x.id!==id});save();drawSheet();render();toast('Medicine removed')}
+  else if(act==='addmed'){
+    var nm=$('mName').value.trim(),tm=normTime($('mTime').value);
+    if(!nm){msg('Enter the medicine name.');return}if(!tm){msg('Choose a valid time.');return}
+    addMed(nm,$('mDose').value.trim(),tm);$('mName').value='';$('mDose').value='';msg(nm+' added at '+fmt12(tm)+'.');render()}
+});
+$('sheetBody').addEventListener('input',function(e){if(e.target.id==='vol'){state.volume=+e.target.value;save()}});
+$('sheetBody').addEventListener('change',function(e){
+  if(e.target.id!=='mFile'||!e.target.files[0])return;var r=new FileReader();
+  r.onload=function(){var added=0,skipped=0;String(r.result).split(/\r?\n/).forEach(function(line){
+    if(!line.trim())return;var p=line.split(',').map(function(x){return x.trim()});if(/^name$/i.test(p[0]))return;
+    var tm=normTime(p[p.length-1]);if(p.length<2||!tm||!p[0]){skipped++;return}
+    addMed(p[0],p.length>2?p.slice(1,-1).join(', '):'',tm);added++});
+    msg('Uploaded '+added+' medicine'+(added===1?'':'s')+(skipped?', skipped '+skipped+' unreadable line'+(skipped===1?'':'s'):'')+'.');render()};
+  r.readAsText(e.target.files[0]);
+});
+document.querySelectorAll('.ibtn').forEach(function(b){b.addEventListener('click',function(){confirmDel=null;openSheet(b.getAttribute('data-k'))})});
+$('sheetClose').addEventListener('click',closeSheet);
+$('stopBtn').addEventListener('click',stopRing);$('ringStop').addEventListener('click',stopRing);
+
+/* demo controls */
+$('demoRing').addEventListener('click',function(){
+  ensureCtx();if(!acct()){toast('Log in from the profile button first');return}
+  if(ringing)return;closeSheet();
+  var m=upcomingList()[0]||meds().filter(function(x){return !isTaken(x)})[0];
+  if(!m){m={id:uid(),name:'Demo medicine',dose:'1 tablet',time:pad(new Date().getHours())+':'+pad(new Date().getMinutes())};acct().meds.push(m);save()}
+  startRing(m);
+});
+$('demoSoon').addEventListener('click',function(){
+  if(!acct()){toast('Log in from the profile button first');return}
+  var d=new Date(Date.now()+60000);addMed('Demo medicine','1 tablet',pad(d.getHours())+':'+pad(d.getMinutes()));render();toast('Added. It will ring in about a minute')});
+$('demoReset').addEventListener('click',function(){
+  stopRing();var a=acct();if(!a){var na={id:uid(),name:'Demo patient',meds:[]};state.accounts.push(na);state.current=na.id;a=na}
+  a.meds=seed();rungKeys={};save();render();toast('Sample data restored')});
+
+state=load();save();render();checkAlarms();
+setInterval(function(){render();checkAlarms()},1000);
+})();
+</script>
+
+</body></html>
